@@ -10,8 +10,6 @@ import {
 } from "@az/ui"
 import {
     Plus,
-    GitFork,
-    MessageSquare,
     ExternalLink,
     Code
 } from "lucide-react"

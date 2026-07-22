@@ -6,7 +6,7 @@ import {
     CardContent,
 } from "@az/ui"
 import * as React from "react"
-import { Search, Filter, Copy, BarChart2, ExternalLink, MoreHorizontal, Eye, Plus, Loader2 } from "lucide-react"
+import { Search, Filter, Copy, ExternalLink, MoreHorizontal, Plus, Loader2 } from "lucide-react"
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation'
 import { routes } from '@/lib/routes';
@@ -30,7 +30,7 @@ export default function RoutesPage() {
     const router = useRouter()
     const searchParams = useSearchParams()
     const [isCreateModalOpen, setIsCreateModalOpen] = React.useState(false)
-    const [links, setLinks] = React.useState<any[]>([])
+    const [links, setLinks] = React.useState<ReturnType<typeof transformApiData>>([])
     const [loading, setLoading] = React.useState(true)
     const [error, setError] = React.useState<string | null>(null)
 
