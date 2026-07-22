@@ -18,6 +18,26 @@ export const ShortenUrlResponseSchema = z.object({
 
 export type ShortenUrlResponse = z.infer<typeof ShortenUrlResponseSchema>
 
+// Get Routes Response Types
+export const PendekinItemSchema = z.object({
+  pendekin_id: z.string(),
+  short_path: z.string(),
+  short_url: z.string(),
+  original_url: z.string(),
+  created_date: z.string(),
+  updated_date: z.string(),
+})
+
+export const GetRoutesResponseSchema = z.object({
+  transaction_id: z.string(),
+  execution_time: z.string(),
+  message: z.string(),
+  result: z.array(PendekinItemSchema),
+})
+
+export type GetRoutesResponse = z.infer<typeof GetRoutesResponseSchema>
+export type PendekinItem = z.infer<typeof PendekinItemSchema>
+
 export const ErrorResponseSchema = z.object({
   success: z.literal(false),
   message: z.string(),
@@ -153,6 +173,20 @@ class ApiClient {
         'Authorization': `Bearer ${token}`,
       },
       body: JSON.stringify(request),
+    })
+  }
+
+  async getRoutes(): Promise<GetRoutesResponse> {
+    const token = getAuthAccessToken() || process.env.NEXT_PUBLIC_ACCESS_TOKEN || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIyMzYyMDU3MjYiLCJleHAiOjE3NzMxNjg5NTIsImlzcyI6Imh0dHBzOi8vY29uc29sZS1zdGcueml6aWJvdC5uZi5hemhlLm15LmlkIiwiYXVkIjoiaHR0cHM6Ly9jb25zb2xlLXN0Zy56aXppYm90Lm5mLmF6aGUubXkuaWQifQ.mOW8Hr95Hwz4RZJde0mEZw8XqpdsLegxylh5tM7ilzA'
+    
+    console.log('Getting routes from:', `${this.baseURL}/api/pendekin`)
+    console.log('Using token:', token.substring(0, 20) + '...')
+    
+    return this.request<GetRoutesResponse>('/api/pendekin', {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
     })
   }
 
