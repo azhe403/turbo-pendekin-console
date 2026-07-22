@@ -10,8 +10,10 @@ import {
 } from "@az/ui"
 import {
     Plus,
-    Github,
-    Slack
+    GitFork,
+    MessageSquare,
+    ExternalLink,
+    Code
 } from "lucide-react"
 
 export default function IntegrationsSettingsPage() {
@@ -58,7 +60,7 @@ export default function IntegrationsSettingsPage() {
                         <CardContent className="space-y-4">
                             <div className="flex items-center justify-between p-3 border rounded-lg">
                                 <div className="flex items-center gap-3">
-                                    <Github className="size-8" />
+                                    <Code className="size-8" />
                                     <div>
                                         <p className="text-sm font-medium">GitHub</p>
                                         <p className="text-xs text-muted-foreground">Connected on March 1, 2024</p>
@@ -69,7 +71,7 @@ export default function IntegrationsSettingsPage() {
                             <Separator />
                             <div className="flex items-center justify-between p-3 border rounded-lg border-dashed">
                                 <div className="flex items-center gap-3">
-                                    <Slack className="size-8 text-muted-foreground" />
+                                    <ExternalLink className="size-8 text-muted-foreground" />
                                     <div>
                                         <p className="text-sm font-medium text-muted-foreground">Slack</p>
                                         <p className="text-xs text-muted-foreground">Not connected</p>
