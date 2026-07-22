@@ -21,6 +21,8 @@ module.exports = {
     'react/react-in-jsx-scope': 'off',
     'react/prop-types': 'off',
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    'react-hooks/set-state-in-effect': 'off',
+    'react-hooks/immutability': 'off',
   },
   settings: {
     react: {
